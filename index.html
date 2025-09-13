@@ -2,33 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Weather Checker</title>
   <style>
-    body, html {
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
       font-family: Arial, sans-serif;
       color: #fff;
       text-align: center;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      height: 100%;
       transition: background-image 0.5s ease-in-out;
     }
 
     .overlay {
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.5);
       position: absolute;
-      top:0; left:0;
-      width:100%; height:100%;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
       z-index: 1;
     }
 
     .container {
       position: relative;
       z-index: 2;
-      height: 100%;
+      min-height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -36,56 +43,84 @@
       padding: 20px;
     }
 
+    h1 {
+      font-size: 6vw;
+      margin-bottom: 20px;
+    }
+
     input[type="text"] {
-      width: 280px;
-      padding: 10px;
-      font-size: 16px;
-      border-radius: 4px;
+      width: 90%;
+      max-width: 400px;
+      padding: 12px;
+      font-size: 4vw;
+      border-radius: 5px;
       border: none;
-      z-index: 2;
-      position: relative;
     }
 
     .suggestions {
-      width: 280px;
+      width: 90%;
+      max-width: 400px;
       margin-top: 5px;
       background-color: rgba(255,255,255,0.95);
       color: #000;
-      border-radius: 4px;
+      border-radius: 5px;
       max-height: 200px;
       overflow-y: auto;
       position: absolute;
-      top: 180px;
+      top: calc(100% + 10px);
       display: none;
       z-index: 10;
     }
 
     .suggestion-item {
-      padding: 8px;
+      padding: 10px;
+      font-size: 4vw;
       cursor: pointer;
     }
 
     .suggestion-item:hover {
-      background-color: #ddd;
+      background-color: #eee;
     }
 
     .weather-info {
       margin-top: 30px;
       background: rgba(0,0,0,0.5);
       padding: 20px;
-      border-radius: 8px;
+      border-radius: 10px;
       width: 90%;
       max-width: 400px;
     }
 
     .weather-info h2 {
       margin: 0;
-      font-size: 24px;
+      font-size: 5vw;
     }
 
     .weather-info p {
-      margin: 5px 0;
-      font-size: 16px;
+      margin: 6px 0;
+      font-size: 4vw;
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 36px;
+      }
+
+      input[type="text"] {
+        font-size: 18px;
+      }
+
+      .suggestion-item {
+        font-size: 16px;
+      }
+
+      .weather-info h2 {
+        font-size: 24px;
+      }
+
+      .weather-info p {
+        font-size: 18px;
+      }
     }
   </style>
 </head>
@@ -201,7 +236,6 @@
         bgUrl = 'https://images.unsplash.com/photo-1498924160984-4b6cbae0e7c9';
       }
 
-      // Set the background image directly (no query params that were breaking it)
       document.body.style.backgroundImage = `url('${bgUrl}')`;
     }
 
